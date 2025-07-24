@@ -2,6 +2,7 @@ namespace CatShark.Lexer;
 
 using CatShark.Common;
 using CatShark.Tokens;
+using static System.String;
 
 public class TokenLexer
 {
@@ -44,8 +45,8 @@ public class TokenLexer
                 {
                     var temp = CurrentChar; // save current char
                     ReadChar(); // consume the second '='
-                    var literal = $"{(char)temp}{(char)CurrentChar}";
-                    token = literal.ToToken(TokenTypes.Equal);
+                    var literal = Join("", new[] { (char)temp, (char)CurrentChar });
+                    token = literal!.ToToken(TokenTypes.Equal);
                 }
                 else
                 {
@@ -65,7 +66,7 @@ public class TokenLexer
                 {
                     var temp = CurrentChar; // save current char
                     ReadChar(); // consume the second '='
-                    var literal = $"{(char)temp}{(char)CurrentChar}";
+                    var literal = Join("", new[] { (char)temp, (char)CurrentChar });
                     token = literal.ToToken(TokenTypes.NotEqual);
                 }
                 else
