@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CatShark.Tokens\CatShark.Tokens.csproj" />
+    <ProjectReference Include="..\CatShark.Common\CatShark.Common.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
