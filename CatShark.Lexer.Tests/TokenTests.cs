@@ -42,6 +42,15 @@ let add = fn(x, y) {
     x + y; 
 }; 
 let result = add(five, ten); 
+!-/*5;
+5 < 10 > 5;
+if (5 < 10) {
+    return true;
+} else {
+    return false;
+}
+10 == 10;
+10 != 9;
 """;
 
         (string, TokenType)[] tokens =
@@ -81,6 +90,43 @@ let result = add(five, ten);
             (",", TokenTypes.Comma),
             ("ten", TokenTypes.Ident),
             (")", TokenTypes.RightParen),
+            (";", TokenTypes.SemiColon),
+            ("!", TokenTypes.Bang),
+            ("-", TokenTypes.Minus),
+            ("/", TokenTypes.Slash),
+            ("*", TokenTypes.Asterisk),
+            ("5", TokenTypes.Int),
+            (";", TokenTypes.SemiColon),
+            ("5", TokenTypes.Int),
+            ("<", TokenTypes.LessThan),
+            ("10", TokenTypes.Int),
+            (">", TokenTypes.GreaterThan),
+            ("5", TokenTypes.Int),
+            (";", TokenTypes.SemiColon),
+            ("if", TokenTypes.If),
+            ("(", TokenTypes.LeftParen),
+            ("5", TokenTypes.Int),
+            ("<", TokenTypes.LessThan),
+            ("10", TokenTypes.Int),
+            (")", TokenTypes.RightParen),
+            ("{", TokenTypes.LeftBrace),
+            ("return", TokenTypes.Return),
+            ("true", TokenTypes.True),
+            (";", TokenTypes.SemiColon),
+            ("}", TokenTypes.RightBrace),
+            ("else", TokenTypes.Else),
+            ("{", TokenTypes.LeftBrace),
+            ("return", TokenTypes.Return),
+            ("false", TokenTypes.False),
+            (";", TokenTypes.SemiColon),
+            ("}", TokenTypes.RightBrace),
+            ("10", TokenTypes.Int),
+            ("==", TokenTypes.Equal),
+            ("10", TokenTypes.Int),
+            (";", TokenTypes.SemiColon),
+            ("10", TokenTypes.Int),
+            ("!=", TokenTypes.NotEqual),
+            ("9", TokenTypes.Int),
             (";", TokenTypes.SemiColon),
             ("", TokenTypes.EoF),
         };

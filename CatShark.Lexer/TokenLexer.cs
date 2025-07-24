@@ -39,28 +39,70 @@ public class TokenLexer
         switch (CurrentChar)
         {
             case TokenLiteralsBytes.Assign:
-                token = new Token(TokenLiterals.Assign, TokenTypes.Assign);
+            {
+                if (PeekChar() == TokenLiteralsBytes.Assign)
+                {
+                    var temp = CurrentChar; // save current char
+                    ReadChar(); // consume the second '='
+                    var literal = $"{(char)temp}{(char)CurrentChar}";
+                    token = literal.ToToken(TokenTypes.Equal);
+                }
+                else
+                {
+                    token = CurrentChar.ToToken(TokenTypes.Assign);
+                }
                 break;
+            }
             case TokenLiteralsBytes.Plus:
-                token = new Token(TokenLiterals.Plus, TokenTypes.Plus);
+                token = CurrentChar.ToToken(TokenTypes.Plus);
+                break;
+            case TokenLiteralsBytes.Minus:
+                token = CurrentChar.ToToken(TokenTypes.Minus);
+                break;
+            case TokenLiteralsBytes.Bang:
+            {
+                if (PeekChar() == TokenLiteralsBytes.Assign)
+                {
+                    var temp = CurrentChar; // save current char
+                    ReadChar(); // consume the second '='
+                    var literal = $"{(char)temp}{(char)CurrentChar}";
+                    token = literal.ToToken(TokenTypes.NotEqual);
+                }
+                else
+                {
+                    token = CurrentChar.ToToken(TokenTypes.Bang);
+                }
+                break;
+            }
+            case TokenLiteralsBytes.Slash:
+                token = CurrentChar.ToToken(TokenTypes.Slash);
+                break;
+            case TokenLiteralsBytes.Asterisk:
+                token = CurrentChar.ToToken(TokenTypes.Asterisk);
+                break;
+            case TokenLiteralsBytes.LessThan:
+                token = CurrentChar.ToToken(TokenTypes.LessThan);
+                break;
+            case TokenLiteralsBytes.GreaterThan:
+                token = CurrentChar.ToToken(TokenTypes.GreaterThan);
                 break;
             case TokenLiteralsBytes.LeftParen:
-                token = new Token(TokenLiterals.LeftParen, TokenTypes.LeftParen);
+                token = CurrentChar.ToToken(TokenTypes.LeftParen);
                 break;
             case TokenLiteralsBytes.RightParen:
-                token = new Token(TokenLiterals.RightParen, TokenTypes.RightParen);
+                token = CurrentChar.ToToken(TokenTypes.RightParen);
                 break;
             case TokenLiteralsBytes.LeftBrace:
-                token = new Token(TokenLiterals.LeftBrace, TokenTypes.LeftBrace);
+                token = CurrentChar.ToToken(TokenTypes.LeftBrace);
                 break;
             case TokenLiteralsBytes.RightBrace:
-                token = new Token(TokenLiterals.RightBrace, TokenTypes.RightBrace);
+                token = CurrentChar.ToToken(TokenTypes.RightBrace);
                 break;
             case TokenLiteralsBytes.Comma:
-                token = new Token(TokenLiterals.Comma, TokenTypes.Comma);
+                token = CurrentChar.ToToken(TokenTypes.Comma);
                 break;
             case TokenLiteralsBytes.SemiColon:
-                token = new Token(TokenLiterals.SemiColon, TokenTypes.SemiColon);
+                token = CurrentChar.ToToken(TokenTypes.SemiColon);
                 break;
             case 0: // EOF
                 return new Token("", TokenTypes.EoF);
@@ -71,23 +113,35 @@ public class TokenLexer
                         var literal = ReadIdentifier();
                         var tokenType = literal.LookupIdentifier();
 
-                        return new Token(literal, tokenType);
+                        return literal.ToToken(tokenType);
                     }
                     else if (CurrentChar.IsDigit())
                     {
                         var literal = ReadNumber();
                         var tokenType = TokenTypes.Int;
-                        return new Token(literal, tokenType);
+
+                        return literal.ToToken(tokenType);
                     }
                     else
                     {
-                        token = new Token(TokenLiterals.Illegal, TokenTypes.Illegal);
+                        token = CurrentChar.ToToken(TokenTypes.Illegal);
                     }
                 }
                 break;
         }
+
         ReadChar();
         return token;
+    }
+
+    private byte PeekChar()
+    {
+        if (ReadPosition >= Input.Length)
+        {
+            return TokenLiteralsBytes.EoF; // EOF
+        }
+
+        return (byte)Input[ReadPosition];
     }
 
     private string ReadIdentifier()
