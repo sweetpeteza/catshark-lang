@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatShark.Tokens", "CatShark
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatShark.Common", "CatShark.Common\CatShark.Common.csproj", "{789FA0C4-E4B0-4B97-A3B3-E0FC53A98268}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatShark.Repl", "CatShark.Repl\CatShark.Repl.csproj", "{4BFF0E3D-855B-415A-8C76-244195187D37}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{789FA0C4-E4B0-4B97-A3B3-E0FC53A98268}.Release|x64.Build.0 = Release|Any CPU
 		{789FA0C4-E4B0-4B97-A3B3-E0FC53A98268}.Release|x86.ActiveCfg = Release|Any CPU
 		{789FA0C4-E4B0-4B97-A3B3-E0FC53A98268}.Release|x86.Build.0 = Release|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Debug|x64.Build.0 = Debug|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Debug|x86.Build.0 = Debug|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Release|x64.ActiveCfg = Release|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Release|x64.Build.0 = Release|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Release|x86.ActiveCfg = Release|Any CPU
+		{4BFF0E3D-855B-415A-8C76-244195187D37}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
