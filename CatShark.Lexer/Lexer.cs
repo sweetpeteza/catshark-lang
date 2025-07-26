@@ -1,10 +1,10 @@
-namespace CatShark.Lexer;
+namespace CatShark.CSLexer;
 
-using CatShark.Common;
-using CatShark.Tokens;
+using CatShark.CSCommon;
+using CatShark.CSTokens;
 using static System.String;
 
-public class TokenLexer
+public class Lexer
 {
     public string Input { get; init; }
     public int Position { get; internal set; } = 0; // current position in input (points to current char)
@@ -12,7 +12,7 @@ public class TokenLexer
 
     public byte CurrentChar { get; internal set; }
 
-    public TokenLexer(string input)
+    public Lexer(string input)
     {
         Input = input;
         ReadChar();

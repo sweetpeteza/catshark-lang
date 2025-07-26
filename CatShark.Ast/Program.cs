@@ -1,11 +1,9 @@
-namespace CatShark.Ast;
+namespace CatShark.CSAst;
 
-public class Program
+public class Program : INode
 {
     public List<IStatement> Statements { get; set; } = [];
 
-    public string TokenLiteral()
-    {
-        return Statements.Count > 0 ? Statements[0].Node.TokenLiteral() : "";
-    }
+    public string TokenLiteral() =>
+        Statements.Count > 0 ? Statements.First().TokenLiteral() : string.Empty;
 }

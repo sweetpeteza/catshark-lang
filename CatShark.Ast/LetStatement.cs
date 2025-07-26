@@ -1,14 +1,32 @@
-using CatShark.Tokens;
+using CatShark.CSTokens;
 
-namespace CatShark.Ast;
+namespace CatShark.CSAst;
 
-public class LetStatement : IStatement
+public class LetStatement(Token token) : Statement(token), IStatement
 {
-    Token Token { get; set; } = null!;
-    public string Name => Token.Literal;
+    public override IExpression? Value { get; set; }
 
-    public void StatementNode() => Console.WriteLine($"LetStatement: {Token.Literal}");
-
-    public string TokenLiteral() => Token.Literal;
+    public override void StatementNode() => throw new NotImplementedException();
+    public override string TokenLiteral() => throw new NotImplementedException();
 }
 
+public abstract class Statement(Token token) : IStatement
+{
+    public Token Token { get; } = token;
+    public virtual string Identifier => Token.Literal;
+    public abstract IExpression? Value { get; set; }
+
+    public abstract void StatementNode();
+    public abstract string TokenLiteral();
+}
+
+public abstract class Expression(Token token) : IExpression
+{
+    public Token Token { get; } = token;
+
+    public void ExpressionNode() => throw new NotImplementedException();
+    public virtual string TokenLiteral() => Token.Literal;
+
+}
+
+public class Identifier(Token token) : Expression(token);

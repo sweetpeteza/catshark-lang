@@ -1,4 +1,4 @@
-﻿namespace CatShark.Common;
+﻿namespace CatShark.CSCommon;
 
 public static class FunctionalExtensions
 {

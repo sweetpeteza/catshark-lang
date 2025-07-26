@@ -1,7 +1,7 @@
-﻿namespace CatShark.Lexer.Tests;
+﻿namespace CatShark.CSLexer.Tests;
 
-using CatShark.Lexer;
-using CatShark.Tokens;
+using CatShark.CSLexer;
+using CatShark.CSTokens;
 
 public class TokenTests
 {
@@ -22,7 +22,7 @@ public class TokenTests
             ("", TokenTypes.EoF),
         ];
 
-        TokenLexer lexer = new(input);
+        Lexer lexer = new(input);
 
         foreach (var (literal, expectedType) in tokens)
         {
@@ -131,7 +131,7 @@ if (5 < 10) {
             ("", TokenTypes.EoF),
         };
 
-        TokenLexer lexer = new(input);
+        Lexer lexer = new(input);
 
         int index = 0;
         foreach (var (literal, expectedType) in tokens)

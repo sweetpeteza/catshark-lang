@@ -1,4 +1,4 @@
-﻿namespace CatShark.Ast;
+﻿namespace CatShark.CSAst;
 
 public interface INode
 {

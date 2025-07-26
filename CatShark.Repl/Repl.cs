@@ -1,7 +1,7 @@
 using CatShark.Lexer;
 using CatShark.Tokens;
 
-namespace CatShark.Repl;
+namespace CatShark.CSRepl;
 
 public static class Repl
 {

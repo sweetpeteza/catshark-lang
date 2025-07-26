@@ -1,8 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\CatShark.Tokens\CatShark.Tokens.csproj" />
-    <ProjectReference Include="..\CatShark.Common\CatShark.Common.csproj" />
+    <ProjectReference Include="..\CatShark.Ast\CatShark.CSAst.csproj" />
+    <ProjectReference Include="..\CatShark.Lexer\CatShark.CSLexer.csproj" />
+    <ProjectReference Include="..\CatShark.Tokens\CatShark.CSTokens.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

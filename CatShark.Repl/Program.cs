@@ -1,4 +1,4 @@
-﻿using CatShark.Repl;
+﻿using CatShark.CSRepl;
 
 string username = Environment.UserName;
 

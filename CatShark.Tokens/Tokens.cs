@@ -1,4 +1,4 @@
-namespace CatShark.Tokens;
+namespace CatShark.CSTokens;
 
 public record TokenType(string Value);
 
