@@ -1,6 +1,6 @@
 namespace CatShark.CSAst;
 
-public class Program : INode
+public class ProgramNode : INode
 {
     public List<IStatement> Statements { get; set; } = [];
 
