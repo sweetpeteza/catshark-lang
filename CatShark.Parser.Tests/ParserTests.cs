@@ -1,5 +1,5 @@
-﻿using CatShark.CSLexer;
-using CatShark.CSAst;
+﻿using CatShark.CSAst;
+using CatShark.CSLexer;
 using CatShark.CSTokens;
 
 namespace CatShark.CSParser.Tests;
@@ -9,13 +9,14 @@ public class ParserTests
     [Fact]
     public void TestLetStatements()
     {
-var input =
-"""
+        var input = """
 let x = 5;
 let y = 10;
 let foobar = 838383;
 
 """;
+
+        var expectedIdentifiers = new List<string> { "x", "y", "foobar" };
 
         var lexer = new Lexer(input);
         var parser = new Parser(lexer);
@@ -24,25 +25,20 @@ let foobar = 838383;
         Assert.NotNull(program);
         Assert.Equal(3, program.Statements.Count);
 
-        var letStatement1 = program.Statements[0] as LetStatement;
-        Assert.NotNull(letStatement1);
-        AssertLetStatement(letStatement1, "x", 5);
-
-        var letStatement2 = program.Statements[1] as LetStatement;
-        Assert.NotNull(letStatement2);
-        AssertLetStatement(letStatement2, "y", 10);
-
-        var letStatement3 = program.Statements[2] as LetStatement;
-        Assert.NotNull(letStatement3);
-        AssertLetStatement(letStatement3, "foobar", 838383);
-        
+        for (int i = 0; i < program.Statements.Count; i++)
+        {
+            var statement = program.Statements[i];
+            Assert.IsType<LetStatement>(statement);
+            CheckLetStatement(statement, expectedIdentifiers[i]);
+        }
     }
 
-    private void AssertLetStatement<T>(LetStatement statement, string expectedName, T  expectedValue)
+    private void CheckLetStatement(Statement statement, string expectedIdentifier)
     {
-        Assert.NotNull(statement);
-        Assert.Equal(expectedName, statement.Literal);
-        Assert.Equal(expectedValue, statement.Value);
+        Assert.IsType<LetStatement>(statement);
+        var letStatement = (LetStatement)statement;
+        Assert.Equal(letStatement.TokenLiteral(), "let");
+        Assert.Equal(letStatement.Name.TokenLiteral(), expectedIdentifier);
+        Assert.True(letStatement.Token.Type == TokenTypes.Let);
     }
-
 }

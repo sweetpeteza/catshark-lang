@@ -4,19 +4,22 @@ namespace CatShark.CSAst;
 
 public class LetStatement(Token token) : Statement(token), IStatement
 {
-    public override IExpression? Value { get; set; }
-
-    public override void StatementNode() => throw new NotImplementedException();
 }
 
-public abstract class Statement(Token token) : IStatement
+public class Statement : IStatement
 {
-    public Token Token { get; } = token;
-    public virtual string Identifier => token.Literal;
-    public abstract IExpression? Value { get; set; }
+    private readonly Token _token;
+    public Token Token => _token;
+    public Identifier Name {get;set;}
+    public IExpression? Value { get; set; }
 
-    public abstract void StatementNode();
-    public virtual string TokenLiteral() => token.Literal;
+    public void StatementNode(){}
+    public virtual string TokenLiteral() => _token.Literal;
+
+    public Statement(Token token)
+    {
+        _token = token;
+    }
 }
 
 public class Expression(Token token) : IExpression
