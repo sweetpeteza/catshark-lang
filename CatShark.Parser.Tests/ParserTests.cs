@@ -33,11 +33,27 @@ let foobar = 838383;
         }
     }
 
+    private void CheckParserErrors(Parser parser)
+    {
+        var errors = parser.Errors;
+        if (errors.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var error in errors)
+        {
+            Console.WriteLine($"Parser error: {error}");
+        }
+
+        Assert.NotEmpty(errors);
+    }
+
     private void CheckLetStatement(Statement statement, string expectedIdentifier)
     {
         Assert.IsType<LetStatement>(statement);
         var letStatement = (LetStatement)statement;
-        Assert.Equal(letStatement.TokenLiteral(), "let");
+        Assert.Equal("let", letStatement.TokenLiteral());
         Assert.Equal(letStatement.Name.TokenLiteral(), expectedIdentifier);
         Assert.True(letStatement.Token.Type == TokenTypes.Let);
     }

@@ -1,6 +1,6 @@
-﻿using CatShark.CSTokens;
+﻿using CatShark.CSAst;
 using CatShark.CSLexer;
-using CatShark.CSAst;
+using CatShark.CSTokens;
 
 namespace CatShark.CSParser;
 
@@ -9,6 +9,8 @@ public class Parser
     private readonly Lexer _lexer;
     public Token CurrentToken { get; private set; }
     public Token PeekToken { get; private set; }
+
+    public List<ParserError> Errors { get; internal set; } = [];
 
     public Parser(Lexer lexer)
     {
@@ -29,15 +31,15 @@ public class Parser
 
         program.Statements = [];
 
-        do {
+        do
+        {
             var statement = ParseStatement();
             if (statement != null)
             {
                 program.Statements.Add(statement);
             }
             NextToken();
-        }
-        while (CurrentToken.Type != TokenTypes.EoF);
+        } while (CurrentToken.Type != TokenTypes.EoF);
 
         return program;
     }
@@ -88,8 +90,12 @@ public class Parser
         }
         else
         {
-            // Handle error: unexpected token
+            PeekError(type);
             return false;
         }
     }
+
+    private void PeekError(TokenType type) => Errors.Add(new ParserError($"Expected token {type}, got {PeekToken.Type}", PeekToken));
 }
+
+public record ParserError(string Message, Token Token);
