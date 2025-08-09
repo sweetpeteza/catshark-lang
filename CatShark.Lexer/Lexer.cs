@@ -1,6 +1,5 @@
 namespace CatShark.CSLexer;
 
-using CatShark.CSCommon;
 using CatShark.CSTokens;
 using static System.String;
 
@@ -46,19 +45,19 @@ public class Lexer
                     var temp = CurrentChar; // save current char
                     ReadChar(); // consume the second '='
                     var literal = Join("", new[] { (char)temp, (char)CurrentChar });
-                    token = literal!.ToToken(TokenTypes.Equal);
+                    token = new EqualToken();
                 }
                 else
                 {
-                    token = CurrentChar.ToToken(TokenTypes.Assign);
+                    token = new AssignToken();
                 }
                 break;
             }
             case TokenLiteralsBytes.Plus:
-                token = CurrentChar.ToToken(TokenTypes.Plus);
+                token = new PlusToken();
                 break;
             case TokenLiteralsBytes.Minus:
-                token = CurrentChar.ToToken(TokenTypes.Minus);
+                token = new MinusToken();
                 break;
             case TokenLiteralsBytes.Bang:
             {
@@ -67,65 +66,61 @@ public class Lexer
                     var temp = CurrentChar; // save current char
                     ReadChar(); // consume the second '='
                     var literal = Join("", new[] { (char)temp, (char)CurrentChar });
-                    token = literal.ToToken(TokenTypes.NotEqual);
+                    token = new NotEqualToken();
                 }
                 else
                 {
-                    token = CurrentChar.ToToken(TokenTypes.Bang);
+                    token = new BangToken();
                 }
                 break;
             }
             case TokenLiteralsBytes.Slash:
-                token = CurrentChar.ToToken(TokenTypes.Slash);
+                token = new SlashToken();
                 break;
             case TokenLiteralsBytes.Asterisk:
-                token = CurrentChar.ToToken(TokenTypes.Asterisk);
+                token = new AsteriskToken();
                 break;
             case TokenLiteralsBytes.LessThan:
-                token = CurrentChar.ToToken(TokenTypes.LessThan);
+                token = new LessThanToken();
                 break;
             case TokenLiteralsBytes.GreaterThan:
-                token = CurrentChar.ToToken(TokenTypes.GreaterThan);
+                token = new GreaterThanToken();
                 break;
             case TokenLiteralsBytes.LeftParen:
-                token = CurrentChar.ToToken(TokenTypes.LeftParen);
+                token = new LeftParenToken();
                 break;
             case TokenLiteralsBytes.RightParen:
-                token = CurrentChar.ToToken(TokenTypes.RightParen);
+                token = new RightParenToken();
                 break;
             case TokenLiteralsBytes.LeftBrace:
-                token = CurrentChar.ToToken(TokenTypes.LeftBrace);
+                token = new LeftBraceToken();
                 break;
             case TokenLiteralsBytes.RightBrace:
-                token = CurrentChar.ToToken(TokenTypes.RightBrace);
+                token = new RightBraceToken();
                 break;
             case TokenLiteralsBytes.Comma:
-                token = CurrentChar.ToToken(TokenTypes.Comma);
+                token = new CommaToken();
                 break;
             case TokenLiteralsBytes.SemiColon:
-                token = CurrentChar.ToToken(TokenTypes.SemiColon);
+                token = new SemiColonToken();
                 break;
             case 0: // EOF
-                return new Token("", TokenTypes.EoF);
+                return new EoFToken();
             default:
                 {
                     if (CurrentChar.IsLetter())
                     {
                         var literal = ReadIdentifier();
-                        var tokenType = literal.LookupIdentifier();
-
-                        return literal.ToToken(tokenType);
+                        return literal.LookupIdentifier();
                     }
                     else if (CurrentChar.IsDigit())
                     {
                         var literal = ReadNumber();
-                        var tokenType = TokenTypes.Int;
-
-                        return literal.ToToken(tokenType);
+                        return new IntToken(int.Parse(literal));
                     }
                     else
                     {
-                        token = CurrentChar.ToToken(TokenTypes.Illegal);
+                        token = new IllegalToken();
                     }
                 }
                 break;

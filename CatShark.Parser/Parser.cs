@@ -39,7 +39,7 @@ public class Parser
                 program.Statements.Add(statement);
             }
             NextToken();
-        } while (CurrentToken.Type != TokenTypes.EoF);
+        } while (CurrentToken is not EoFToken);
 
         return program;
     }
@@ -47,7 +47,7 @@ public class Parser
     private Statement? ParseStatement()
     {
         // NOTE: book uses a switch statement but because we are using static records for the types switch won't compile
-        if (CurrentToken.Type == TokenTypes.Let)
+        if (CurrentToken is LetToken)
         {
             return ParseLetStatement();
         }
@@ -59,21 +59,21 @@ public class Parser
     {
         var statement = new LetStatement(CurrentToken);
 
-        if (!ExpectPeek(TokenTypes.Ident))
+        if (!ExpectPeek<IdentToken>())
         {
-            return statement; // or throw an error
+            return statement;
         }
 
         statement.Name = new Identifier(CurrentToken);
 
-        if (!ExpectPeek(TokenTypes.Assign))
+        if (!ExpectPeek<AssignToken>())
         {
-            return null;
+            return statement;
         }
 
         // TODO // Parse the value expression here
 
-        while (CurrentToken.Type != TokenTypes.SemiColon)
+        while (CurrentToken is not SemiColonToken)
         {
             NextToken();
         }
@@ -81,21 +81,21 @@ public class Parser
         return statement;
     }
 
-    private bool ExpectPeek(TokenType type)
+    private bool ExpectPeek<TToken>() where TToken : Token
     {
-        if (PeekToken.Type == type)
+        if (PeekToken is TToken)
         {
             NextToken();
             return true;
         }
         else
         {
-            PeekError(type);
+            PeekError<TToken>();
             return false;
         }
     }
 
-    private void PeekError(TokenType type) => Errors.Add(new ParserError($"Expected token {type}, got {PeekToken.Type}", PeekToken));
+    private void PeekError<TToken>() where TToken : Token => Errors.Add(new ParserError($"Expected token {typeof(TToken)}, got {PeekToken.GetType()}", PeekToken));
 }
 
 public record ParserError(string Message, Token Token);

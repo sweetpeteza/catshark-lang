@@ -9,26 +9,25 @@ public class TokenTests
     public void TestNextToken_OperatorsAndDelimiters()
     {
         var input = "=+(){},;";
-        (string, TokenType)[] tokens =
+        (string, Token)[] tokens =
         {
-            ("=", new AssignTokenType()),
-            ("+", new PlusTokenType()),
-            ("(", new LeftParenTokenType()),
-            (")", new RightParenTokenType()),
-            ("{", new LeftBraceTokenType()),
-            ("}", new RightBraceTokenType()),
-            (",", new CommaTokenType()),
-            (";", new SemiColonTokenType()),
-            ("", new EoFTokenType())
+            ("=", new AssignToken()),
+            ("+", new PlusToken()),
+            ("(", new LeftParenToken()),
+            (")", new RightParenToken()),
+            ("{", new LeftBraceToken()),
+            ("}", new RightBraceToken()),
+            (",", new CommaToken()),
+            (";", new SemiColonToken()),
+            ("", new EoFToken()),
         };
 
         Lexer lexer = new(input);
 
-        foreach (var (literal, expectedType) in tokens)
+        foreach (var (literal, expectedToken) in tokens)
         {
             var token = lexer.NextToken();
-            Assert.Equal(expectedType, token.Type);
-            Assert.Equal(literal, token.Literal);
+            Assert.Equal(token, expectedToken);
         }
     }
 
@@ -53,93 +52,107 @@ if (5 < 10) {
 10 != 9;
 """;
 
-        (string, TokenType)[] tokens =
+        (string, Token)[] tokens =
         {
-            ("let", new LetTokenType()),
-            ("five", new IdentTokenType()),
-            ("=", new AssignTokenType()),
-            ("5", new IntTokenType()),
-            (";", new SemiColonTokenType()),
-            ("let", new LetTokenType()),
-            ("ten", new IdentTokenType()),
-            ("=", new AssignTokenType()),
-            ("10", new IntTokenType()),
-            (";", new SemiColonTokenType()),
-            ("let", new LetTokenType()),
-            ("add", new IdentTokenType()),
-            ("=", new AssignTokenType()),
-            ("fn", new FunctionTokenType()),
-            ("(", new LeftParenTokenType()),
-            ("x", new IdentTokenType()),
-            (",", new CommaTokenType()),
-            ("y", new IdentTokenType()),
-            (")", new RightParenTokenType()),
-            ("{", new LeftBraceTokenType()),
-            ("x", new IdentTokenType()),
-            ("+", new PlusTokenType()),
-            ("y", new IdentTokenType()),
-            (";", new SemiColonTokenType()),
-            ("}", new RightBraceTokenType()),
-            (";", new SemiColonTokenType()),
-            ("let", new LetTokenType()),
-            ("result", new IdentTokenType()),
-            ("=", new AssignTokenType()),
-            ("add", new IdentTokenType()),
-            ("(", new LeftParenTokenType()),
-            ("five", new IdentTokenType()),
-            (",", new CommaTokenType()),
-            ("ten", new IdentTokenType()),
-            (")", new RightParenTokenType()),
-            (";", new SemiColonTokenType()),
-            ("!", new BangTokenType()),
-            ("-", new MinusTokenType()),
-            ("/", new SlashTokenType()),
-            ("*", new AsteriskTokenType()),
-            ("5", new IntTokenType()),
-            (";", new SemiColonTokenType()),
-            ("5", new IntTokenType()),
-            ("<", new LessThanTokenType()),
-            ("10", new IntTokenType()),
-            (">", new GreaterThanTokenType()),
-            ("5", new IntTokenType()),
-            (";", new SemiColonTokenType()),
-            ("if", new IfTokenType()),
-            ("(", new LeftParenTokenType()),
-            ("5", new IntTokenType()),
-            ("<", new LessThanTokenType()),
-            ("10", new IntTokenType()),
-            (")", new RightParenTokenType()),
-            ("{", new LeftBraceTokenType()),
-            ("return", new ReturnTokenType()),
-            ("true", new TrueTokenType()),
-            (";", new SemiColonTokenType()),
-            ("}", new RightBraceTokenType()),
-            ("else", new ElseTokenType()),
-            ("{", new LeftBraceTokenType()),
-            ("return", new ReturnTokenType()),
-            ("false", new FalseTokenType()),
-            (";", new SemiColonTokenType()),
-            ("}", new RightBraceTokenType()),
-            ("10", new IntTokenType()),
-            ("==", new EqualTokenType()),
-            ("10", new IntTokenType()),
-            (";", new SemiColonTokenType()),
-            ("10", new IntTokenType()),
-            ("!=", new NotEqualTokenType()),
-            ("9", new IntTokenType()),
-            (";", new SemiColonTokenType()),
-            ("", new EoFTokenType()),
+            ("let", new LetToken()),
+            ("five", new IdentToken("five")),
+            ("=", new AssignToken()),
+            ("5", new IntToken(5)),
+            (";", new SemiColonToken()),
+            ("let", new LetToken()),
+            ("ten", new IdentToken("ten")),
+            ("=", new AssignToken()),
+            ("10", new IntToken(10)),
+            (";", new SemiColonToken()),
+            ("let", new LetToken()),
+            ("add", new IdentToken("add")),
+            ("=", new AssignToken()),
+            ("fn", new FunctionToken()),
+            ("(", new LeftParenToken()),
+            ("x", new IdentToken("x")),
+            (",", new CommaToken()),
+            ("y", new IdentToken("y")),
+            (")", new RightParenToken()),
+            ("{", new LeftBraceToken()),
+            ("x", new IdentToken("x")),
+            ("+", new PlusToken()),
+            ("y", new IdentToken("y")),
+            (";", new SemiColonToken()),
+            ("}", new RightBraceToken()),
+            (";", new SemiColonToken()),
+            ("let", new LetToken()),
+            ("result", new IdentToken("result")),
+            ("=", new AssignToken()),
+            ("add", new IdentToken("add")),
+            ("(", new LeftParenToken()),
+            ("five", new IdentToken("five")),
+            (",", new CommaToken()),
+            ("ten", new IdentToken("ten")),
+            (")", new RightParenToken()),
+            (";", new SemiColonToken()),
+            ("!", new BangToken()),
+            ("-", new MinusToken()),
+            ("/", new SlashToken()),
+            ("*", new AsteriskToken()),
+            ("5", new IntToken(5)),
+            (";", new SemiColonToken()),
+            ("5", new IntToken(5)),
+            ("<", new LessThanToken()),
+            ("10", new IntToken(10)),
+            (">", new GreaterThanToken()),
+            ("5", new IntToken(5)),
+            (";", new SemiColonToken()),
+            ("if", new IfToken()),
+            ("(", new LeftParenToken()),
+            ("5", new IntToken(5)),
+            ("<", new LessThanToken()),
+            ("10", new IntToken(10)),
+            (")", new RightParenToken()),
+            ("{", new LeftBraceToken()),
+            ("return", new ReturnToken()),
+            ("true", new TrueToken()),
+            (";", new SemiColonToken()),
+            ("}", new RightBraceToken()),
+            ("else", new ElseToken()),
+            ("{", new LeftBraceToken()),
+            ("return", new ReturnToken()),
+            ("false", new FalseToken()),
+            (";", new SemiColonToken()),
+            ("}", new RightBraceToken()),
+            ("10", new IntToken(10)),
+            ("==", new EqualToken()),
+            ("10", new IntToken(10)),
+            (";", new SemiColonToken()),
+            ("10", new IntToken(10)),
+            ("!=", new NotEqualToken()),
+            ("9", new IntToken(9)),
+            (";", new SemiColonToken()),
+            ("", new EoFToken()),
         };
 
         Lexer lexer = new(input);
 
         int index = 0;
-        foreach (var (literal, expectedType) in tokens)
+        foreach (var (literal, expectedToken) in tokens)
         {
             index++;
             var token = lexer.NextToken();
-            Assert.True(expectedType == token.Type, $"Expected {expectedType} get {token.Type} - Token {index} type mismatch");
-            Assert.True(literal == token.Literal, $"Expected {literal} got {token.Literal} Token {index} literal mismatch");
+            Assert.True(expectedToken == token, $"Token {index} mismatch");
+
+            if (token is IdentToken identToken)
+            {
+                Assert.True(
+                    literal == identToken.Value,
+                    $"Expected {literal} got {identToken.Value} Token {index} literal mismatch"
+                );
+            }
+            else if (token is IntToken intToken)
+            {
+                Assert.True(
+                    int.Parse(literal) == intToken.Value,
+                    $"Expected {literal} got {intToken.Value} Token {index} literal mismatch"
+                );
+            }
         }
     }
 }
